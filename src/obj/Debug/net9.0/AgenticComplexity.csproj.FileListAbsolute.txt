@@ -1,0 +1,12 @@
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\bin\Debug\net9.0\AgenticComplexity.deps.json
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\bin\Debug\net9.0\AgenticComplexity.dll
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\bin\Debug\net9.0\AgenticComplexity.pdb
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\AgenticComplexity.GeneratedMSBuildEditorConfig.editorconfig
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\AgenticComplexity.AssemblyInfoInputs.cache
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\AgenticComplexity.AssemblyInfo.cs
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\AgenticComplexity.csproj.CoreCompileInputs.cache
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\AgenticComplexity.sourcelink.json
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\AgenticComplexity.dll
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\refint\AgenticComplexity.dll
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\AgenticComplexity.pdb
+C:\agentic-engineering\AgenticComplexity-Problem-CSharp\src\obj\Debug\net9.0\ref\AgenticComplexity.dll

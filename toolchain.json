@@ -1,0 +1,10 @@
+{
+  "dotnet_version": "net9.0",
+  "tools": {
+    "complexity": {
+      "description": "Flag methods whose cyclomatic complexity exceeds 10",
+      "hints": ["roslyn-complexity", "--max"],
+      "run": "dotnet run --project ../AgenticSoundCheck-CSharp/tools/roslyn-complexity -- --max 10 src"
+    }
+  }
+}

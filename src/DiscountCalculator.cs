@@ -16,229 +16,65 @@ public class DiscountCalculator
     public void CalculateOrderDiscounts(Order order, CustomerTier customerTier)
     {
         var itemCount = order.ProductCount;
-
         foreach (var product in order.GetProducts())
-        {
-            var discount = 0m;
-            var price = product.Price;
-            var color = product.Color;
-            var category = product.Category;
-            var isClearance = color == Color.Yellow || color == Color.Pink;
+            product.Discount = CalculateProductDiscount(product, customerTier, itemCount);
+    }
 
-            if (price > 500)
-            {
-                if (category == "Clothing")
-                {
-                    discount = 20;
-                    if (isClearance)
-                    {
-                        discount = 25;
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 30;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 28;
-                        }
-                    }
-                    else
-                    {
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 23;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 22;
-                        }
-                    }
-                }
-                else if (category == "Electronics")
-                {
-                    discount = 15;
-                    if (isClearance)
-                    {
-                        discount = 20;
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 24;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 22;
-                        }
-                    }
-                    else
-                    {
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 18;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 17;
-                        }
-                    }
-                }
-                else
-                {
-                    discount = 15;
-                    if (isClearance)
-                    {
-                        discount = 22;
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 25;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 23;
-                        }
-                    }
-                    else
-                    {
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 18;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 17;
-                        }
-                    }
-                }
-            }
-            else if (price > 100)
-            {
-                if (category == "Clothing")
-                {
-                    discount = 10;
-                    if (isClearance)
-                    {
-                        discount = 15;
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 20;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 18;
-                        }
-                    }
-                    else
-                    {
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 13;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 12;
-                        }
-                    }
-                }
-                else if (category == "Electronics")
-                {
-                    discount = 8;
-                    if (isClearance)
-                    {
-                        discount = 12;
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 16;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 14;
-                        }
-                    }
-                    else
-                    {
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 10;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 9;
-                        }
-                    }
-                }
-                else
-                {
-                    discount = 8;
-                    if (isClearance)
-                    {
-                        discount = 12;
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 16;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 14;
-                        }
-                    }
-                    else
-                    {
-                        if (customerTier == CustomerTier.Platinum)
-                        {
-                            discount = 10;
-                        }
-                        else if (customerTier == CustomerTier.Gold)
-                        {
-                            discount = 9;
-                        }
-                    }
-                }
-            }
-            else
-            {
-                if (isClearance)
-                {
-                    discount = 5;
-                    if (customerTier == CustomerTier.Platinum)
-                    {
-                        discount = 8;
-                    }
-                    else if (customerTier == CustomerTier.Gold)
-                    {
-                        discount = 7;
-                    }
-                }
-                else
-                {
-                    if (customerTier == CustomerTier.Platinum)
-                    {
-                        discount = 3;
-                    }
-                    else if (customerTier == CustomerTier.Gold)
-                    {
-                        discount = 2;
-                    }
-                }
-            }
+    private static decimal CalculateProductDiscount(Product product, CustomerTier tier, int itemCount)
+    {
+        var isClearance = product.Color == Color.Yellow || product.Color == Color.Pink;
+        var discount = BaseDiscount(product.Price, product.Category);
+        if (isClearance) discount += ClearanceBonus(product.Price, product.Category);
+        discount += TierBonus(product.Price, product.Category, isClearance, tier);
+        return ApplyVolumeBonus(discount, itemCount);
+    }
 
-            if (itemCount > 10 && discount > 0)
-            {
-                discount += 3;
-                if (discount > 35)
-                {
-                    discount = 35;
-                }
-            }
-            else if (itemCount > 5 && discount > 0)
-            {
-                discount += 2;
-                if (discount > 30)
-                {
-                    discount = 30;
-                }
-            }
+    private static decimal BaseDiscount(decimal price, string category)
+    {
+        if (price > 500)
+            return category == "Clothing" ? 20 : 15;
+        if (price > 100)
+            return category == "Clothing" ? 10 : 8;
+        return 0;
+    }
 
-            product.Discount = discount;
-        }
+    private static decimal ClearanceBonus(decimal price, string category)
+    {
+        if (price > 500)
+            return category is "Clothing" or "Electronics" ? 5 : 7;
+        if (price > 100)
+            return category == "Clothing" ? 5 : 4;
+        return 5;
+    }
+
+    private static decimal TierBonus(decimal price, string category, bool isClearance, CustomerTier tier)
+    {
+        if (tier == CustomerTier.Standard) return 0;
+        if (isClearance) return ClearanceTierBonus(price, category, tier);
+        var isReducedTier = price > 100 && price <= 500 && category != "Clothing";
+        if (tier == CustomerTier.Platinum) return isReducedTier ? 2 : 3;
+        return isReducedTier ? 1 : 2;
+    }
+
+    private static decimal ClearanceTierBonus(decimal price, string category, CustomerTier tier)
+    {
+        if (price <= 100)
+            return tier == CustomerTier.Platinum ? 3 : 2;
+        if (category == "Clothing")
+            return tier == CustomerTier.Platinum ? 5 : 3;
+        if (category == "Electronics")
+            return tier == CustomerTier.Platinum ? 4 : 2;
+        if (price > 500)
+            return tier == CustomerTier.Platinum ? 3 : 1;
+        return tier == CustomerTier.Platinum ? 4 : 2;
+    }
+
+    private static decimal ApplyVolumeBonus(decimal discount, int itemCount)
+    {
+        if (discount == 0) return 0;
+        if (itemCount > 10) return Math.Min(discount + 3, 35);
+        if (itemCount > 5) return Math.Min(discount + 2, 30);
+        return discount;
     }
 
     public static decimal ApplyDiscount(Product product)
